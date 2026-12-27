@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect with Claire!</title>
+<style>body{font:18px sans-serif;text-align:center;padding:2em}a{display:block;margin:1em;padding:1em;border:2px solid;border-radius:12px}</style>
+<h1>Hi, I'm Claire Tolentino</h1>
+<p>Junior CS @ Binghamton · Class of 2028</p>
+<a href="https://www.linkedin.com/in/claire-tolentino/">Connect on LinkedIn</a>
+<a id="remind" href="#" download="catch-up.ics">Remind us to catch up</a>
+<script>
+const d = new Date(Date.now() + 3*864e5).toISOString().slice(0,10).replace(/-/g,'');
+const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Claire//Card//EN','BEGIN:VEVENT',
+ 'UID:'+Date.now()+'@card','DTSTAMP:'+d+'T000000Z','DTSTART:'+d+'T170000Z',
+ 'SUMMARY:Follow up with Claire Tolentino','DESCRIPTION:https://www.linkedin.com/in/claire-tolentino/',
+ 'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Follow up with Claire Tolentino','END:VALARM',
+ 'END:VEVENT','END:VCALENDAR'].join('\r\n');
+document.getElementById('remind').href = 'data:text/calendar,' + encodeURIComponent(ics);
+</script>
